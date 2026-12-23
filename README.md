@@ -1,0 +1,34 @@
+# Signal Chat Demo
+
+A real-time chat exercise with account creation, login and Firestore-backed conversations.
+
+**React · Redux Toolkit · Firebase**
+
+## How it works
+
+Firebase Authentication manages accounts. Redux tracks client state. The chat components handle room selection and messages.
+
+## Run locally
+
+Use Node.js 22 with npm. Use an isolated Firebase project. Enable email and password authentication, create Firestore, and copy `.env.example` to `.env.local`. Supply that project’s web configuration and review `firestore.rules` before allowing any clients to connect.
+
+```powershell
+npm ci
+npm run dev
+```
+
+## What to check
+
+Sign in with two test accounts in separate browser sessions. Verify message delivery and check that a third account cannot access unrelated conversations.
+
+## Verification
+
+Run from the project root.
+
+```powershell
+npm run build
+```
+
+## Scope and limitations
+
+Room keys live alongside room data in Firestore. Anyone with access to both can read messages. This is a learning project without Signal protocol compatibility. The CryptoJS dependency is deprecated. Use synthetic messages only.
