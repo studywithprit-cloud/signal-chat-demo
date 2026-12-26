@@ -32,3 +32,9 @@ npm run build
 ## Scope and limitations
 
 Room keys live alongside room data in Firestore. Anyone with access to both can read messages. This is a learning project without Signal protocol compatibility. The CryptoJS dependency is deprecated. Use synthetic messages only.
+
+## Local practice mode
+
+Run npm ci and npm run dev without Firebase configuration. Compose a practice message, clear the list or reload to discard it. Messages stay in memory in this tab. Connected chat is loaded only when Firebase settings are provided.
+
+Keep connected mode private pending Firestore access review and replacement of deprecated dependencies. Do not use this prototype for confidential messages.

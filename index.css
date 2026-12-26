@@ -18,3 +18,9 @@ code {
   background-color: #111;
   color: #fff;
 }
+.demo {margin:6vh auto;max-width:620px;padding:24px;line-height:1.5;background:#101e29;border-radius:18px}
+.demo small {color:#83e0d2;letter-spacing:.14em}
+.demo input {display:block;width:100%;margin:10px 0;padding:12px;font:inherit;border-radius:8px}
+.demo button {background:#83e0d2;color:#102630;padding:12px;border:0;margin:4px 8px 4px 0;border-radius:8px;cursor:pointer}
+.demo button:disabled {opacity:.55}
+.demo li {overflow-wrap:anywhere;padding:10px;background:#193748;border-radius:9px;margin-bottom:6px}
