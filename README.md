@@ -38,3 +38,7 @@ Room keys live alongside room data in Firestore. Anyone with access to both can 
 Run npm ci and npm run dev without Firebase configuration. Compose a practice message, clear the list or reload to discard it. Messages stay in memory in this tab. Connected chat is loaded only when Firebase settings are provided.
 
 Keep connected mode private pending Firestore access review and replacement of deprecated dependencies. Do not use this prototype for confidential messages.
+
+## Edit the last practice message without overwriting a draft
+
+In offline preview, leave the composer empty and choose Edit last message. Add locally puts the edited text back in the notebook.

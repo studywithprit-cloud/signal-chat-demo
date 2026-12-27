@@ -23,6 +23,9 @@ function Preview() {
       <label htmlFor="draft">Practice message</label>
       <input id="draft" autoComplete="off" maxLength={1000} value={draft} onChange={e=>setDraft(e.target.value)}/>
       <button disabled={!draft.trim()}>Add locally</button>
+      <button type="button" disabled={!messages.length || !!draft}
+        onClick={() => {setDraft(messages[messages.length-1]);setMessages(messages.slice(0,-1));}}>
+        Edit last message</button>
       <button type="button" disabled={!messages.length} onClick={()=>setMessages([])}>Clear messages</button>
     </form>
   </main>;
