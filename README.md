@@ -1,5 +1,7 @@
 # Signal Chat Demo
 
+Use fictional test messages only. The Firebase exercise stores the conversation key with the conversation and provides no end-to-end privacy guarantee.
+
 A real-time chat exercise with account creation, login and Firestore-backed conversations.
 
 **React · Redux Toolkit · Firebase**
