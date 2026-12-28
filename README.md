@@ -44,3 +44,7 @@ Keep connected mode private pending Firestore access review and replacement of d
 ## Edit the last practice message without overwriting a draft
 
 In offline preview, leave the composer empty and choose Edit last message. Add locally puts the edited text back in the notebook.
+
+## Test room access offline
+
+Start the Firestore emulator with project demo-signal, host 127.0.0.1, port 8787 and the included firestore.rules. Run `node check-rules.mjs` after npm ci. This tests membership, sender identity, room changes and invalid keys with synthetic users. The room key lives alongside messages, so this demo provides no end-to-end confidentiality. Use fictional messages only.

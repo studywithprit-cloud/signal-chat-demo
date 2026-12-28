@@ -24,7 +24,9 @@ service cloud.firestore {
         && request.resource.data.participants[1] is string
         && request.resource.data.participants[1].size() > 0
         && request.resource.data.participants[1] != request.auth.uid
-        && request.resource.data.encryptionKey is string;
+        && request.resource.data.encryptionKey is string
+        && request.resource.data.encryptionKey.size() > 0
+        && request.resource.data.encryptionKey.size() <= 256;
       allow read: if signedIn() && request.auth.uid in resource.data.participants;
       allow update, delete: if false;
 
