@@ -16,19 +16,22 @@ service cloud.firestore {
 
     match /chats/{chatId} {
       allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['participants', 'encryptionKey', 'createdAt'])
+        && request.resource.data.createdAt == request.time
         && request.resource.data.participants is list
         && request.resource.data.participants.size() == 2
-        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.participants[0] == request.auth.uid
+        && request.resource.data.participants[1] is string
+        && request.resource.data.participants[1].size() > 0
+        && request.resource.data.participants[1] != request.auth.uid
         && request.resource.data.encryptionKey is string;
-      allow read, delete: if signedIn() && request.auth.uid in resource.data.participants;
-      allow update: if signedIn()
-        && request.auth.uid in resource.data.participants
-        && request.resource.data.participants == resource.data.participants
-        && request.resource.data.encryptionKey == resource.data.encryptionKey;
+      allow read: if signedIn() && request.auth.uid in resource.data.participants;
+      allow update, delete: if false;
 
       match /messages/{messageId} {
         allow read: if isParticipant(chatId);
         allow create: if isParticipant(chatId)
+          && request.resource.data.createdAt == request.time
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
